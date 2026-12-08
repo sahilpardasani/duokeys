@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>DuoKeys</title>
+<meta name="description" content="Personal AI piano: say a Bollywood song and it plays it, or tap along in Magic Touch.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DuoKeys">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#14100d">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACO0lEQVR42u3dMXKCQBSA4WWHI1hiR5UqfY7lLZzxWOmtUtlB6R1MnYGMjMM+Wf2+Ogosvw8mTkJzOyaYlS0B4kAciANxIA7EgTgQB+JAHCAOxIE4EAfiQByIA3EgDsQB4kAciANxIA7EgTgQB+JAHCAOxIE4EAfiQByIA3EgDsSBOEAciANxIA7EgTgQB+JAHLyfNmxL3WlnudcyHq4BW2kCHgAoi0oTKRuHLKpOJCujduXWudTkmN3jcbiklLp9v+gDMVz+vOFDr5r6+vxIKX2ff+7s/4LNTbcVc2izP19ifuSYMsbhcve0sfQ6MreYJeZHG3AkTme5hV04dbYyOdxqvMzNRzY2XmB+1DE5jI1XGh7Z2DA8fLeCOBAH4kAciANxIA7EgThAHIgDcSAOxIE4EAfiQByIA8SBOBAH4kAciANxIA7EgThAHIgDcSAOxIE4EAfiQByIA3GAOEgbfABg+v/fMS95QM5jr6piJ4MPzeRAHIgDcSAOxIE4EAfiAHEgDsSBOBAH4kAciANxIA4QB+JAHIgDcSAO3i+Obt9b3wDl1nnlOMbD1dl6onXXP1caNQErnDceL09c+TYm7ekfkrP9qZxjEu72vUvMillMF7PEwG5ux2LHcNo5kZVeUIrfkLr5qLqMspPDCKk3i7g4JFLpVI6Lg+TX54gDcSAOEAfiQByIA3EgDsSBOBAH4gBxIA7EgTgQB+JAHIgDcSAOEAfiQByIA3EgDsSBOBAH4kAcIA7EgTgo6xfngozgKRJiVwAAAABJRU5ErkJggg==">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACO0lEQVR42u3dMXKCQBSA4WWHI1hiR5UqfY7lLZzxWOmtUtlB6R1MnYGMjMM+Wf2+Ogosvw8mTkJzOyaYlS0B4kAciANxIA7EgTgQB+JAHCAOxIE4EAfiQByIA3EgDsQB4kAciANxIA7EgTgQB+JAHCAOxIE4EAfiQByIA3EgDsSBOEAciANxIA7EgTgQB+JAHLyfNmxL3WlnudcyHq4BW2kCHgAoi0oTKRuHLKpOJCujduXWudTkmN3jcbiklLp9v+gDMVz+vOFDr5r6+vxIKX2ff+7s/4LNTbcVc2izP19ifuSYMsbhcve0sfQ6MreYJeZHG3AkTme5hV04dbYyOdxqvMzNRzY2XmB+1DE5jI1XGh7Z2DA8fLeCOBAH4kAciANxIA7EgThAHIgDcSAOxIE4EAfiQByIA8SBOBAH4kAciANxIA7EgThAHIgDcSAOxIE4EAfiQByIA3GAOEgbfABg+v/fMS95QM5jr6piJ4MPzeRAHIgDcSAOxIE4EAfiAHEgDsSBOBAH4kAciANxIA4QB+JAHIgDcSAO3i+Obt9b3wDl1nnlOMbD1dl6onXXP1caNQErnDceL09c+TYm7ekfkrP9qZxjEu72vUvMillMF7PEwG5ux2LHcNo5kZVeUIrfkLr5qLqMspPDCKk3i7g4JFLpVI6Lg+TX54gDcSAOEAfiQByIA3EgDsSBOBAH4gBxIA7EgTgQB+JAHIgDcSAOEAfiQByIA3EgDsSBOBAH4kAcIA7EgTgo6xfngozgKRJiVwAAAABJRU5ErkJggg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a warm instrument, not a dashboard. IDEA: an upright piano: music stand above, keys below.
+   PICTURE: the keyboard itself. COLOUR: ebony ground, ivory keys, saffron for sounding notes, teal for "play here".
+   TYPE: Mukta (made for Devanagari and Latin). LAYOUT: pocket / tabletop / studio. */
+:root{color-scheme:light dark;--bg:light-dark(#f4ede1,#14100d);--panel:light-dark(#fffaf0,#211a15);--ink:light-dark(#21170f,#f3e9da);
+--soft:light-dark(#6f5e4c,#b5a48f);--line:light-dark(#e3d6c2,#3a2e25);--sa:#ff8a00;--teal:#14a99a;--kbh:50vh;--hinge:0px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Mukta,system-ui,sans-serif;overflow:hidden;touch-action:manipulation;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{height:100%;display:grid;gap:10px;padding:8px 12px 0}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:0 12px}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.btn.on{background:var(--sa);border-color:var(--sa);color:#1b1108}
+.icon{font-size:22px;line-height:1}
+</style>
+</head>
+<body class="pocket">
+<div id="app">
+
+<style>
+header{display:flex;align-items:center;gap:8px}
+header h1{font-size:20px;font-weight:800;margin:0;flex:1;letter-spacing:.2px}
+header h1 b{color:var(--sa)}
+header select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 8px}
+</style>
+<header>
+  <h1>Duo<b>Keys</b></h1>
+  <select id="layoutSel" aria-label="Layout">
+    <option value="auto">Auto layout</option><option value="pocket">Pocket</option>
+    <option value="tabletop">Tabletop</option><option value="studio">Studio</option>
+  </select>
+  <button class="btn icon" id="libBtn" aria-label="Library">♫</button>
+  <button class="btn icon" id="setBtn" aria-label="Settings">⚙︎</button>
+</header>
+
+<style>
+#now{display:grid;gap:2px}
+#now .t{display:flex;gap:8px;align-items:baseline}
+#title{font-size:22px;font-weight:800;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#artist{color:var(--soft);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#status{color:var(--soft);font-size:14px;min-height:20px}
+#status.busy::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%;background:var(--sa);animation:pulse 1s infinite alternate}
+@keyframes pulse{from{opacity:.25}to{opacity:1}}
+input[type=range]{accent-color:var(--sa);width:100%;height:28px}
+</style>
+<section id="now">
+  <div class="t"><span id="title">Say a song</span><span id="artist"></span></div>
+  <input type="range" id="seek" min="0" max="1" step="0.01" value="0" aria-label="Song position">
+  <div id="status">Type or dictate a song name, like “Kesariya”. Tap anywhere first to switch on sound.</div>
+</section>
+
+<style>
+#cmd{display:flex;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 16px;align-items:center}
+#cmd input{flex:1;border:0;background:transparent;font-size:16px;min-height:40px;outline:none}
+#cmd button{border:0;border-radius:999px;background:var(--sa);color:#1b1108;font-weight:800;min-height:40px;padding:0 18px}
+</style>
+<form id="cmd" autocomplete="off">
+  <input id="cmdIn" placeholder="Song name or “slower”, “magic touch”…" enterkeyhint="go" autocapitalize="words" spellcheck="false" aria-label="Song or command">
+  <button type="button" id="goBtn">Go</button>
+</form>
+
+<style>
+#modes{display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px}
+#modes button{border:0;background:transparent;min-height:40px;border-radius:9px;font-weight:600}
+#modes button.on{background:var(--sa);color:#1b1108}
+</style>
+<nav id="modes" aria-label="Playing mode">
+  <button data-mode="manual">Manual</button><button data-mode="ai" class="on">AI Pianist</button><button data-mode="magic">Magic Touch</button>
+</nav>
+
+<style>
+#transport{display:flex;align-items:center;gap:10px}
+#playBtn{width:56px;height:56px;border-radius:50%;border:0;background:var(--sa);color:#1b1108;font-size:24px}
+#tempoBox{flex:1;display:flex;align-items:center;gap:6px;color:var(--soft);font-size:14px}
+#tempoVal{width:44px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+</style>
+<section id="transport">
+  <button class="btn icon" id="restartBtn" aria-label="Restart">⏮</button>
+  <button id="playBtn" aria-label="Play">▶</button>
+  <button class="btn icon" id="stopBtn" aria-label="Stop">■</button>
+  <label id="tempoBox">Tempo <input type="range" id="tempo" min="0.4" max="1.6" step="0.01" value="1" aria-label="Tempo"><span id="tempoVal">100%</span></label>
+</section>
+
+<style>
+#sound{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#sound select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 8px}
+#sound label{display:flex;align-items:center;gap:6px;color:var(--soft);font-size:14px;flex:1 1 140px}
+#keyVal{min-width:30px;text-align:center;font-variant-numeric:tabular-nums}
+</style>
+<section id="sound">
+  <button class="btn" id="sustainBtn" aria-pressed="false">Sustain</button>
+  <select id="instSel" aria-label="Instrument">
+    <option value="piano">Grand piano</option><option value="epiano">Electric piano</option><option value="organ">Organ</option><option value="synth">Synth</option>
+  </select>
+  <label>Reverb <input type="range" id="reverb" min="0" max="0.6" step="0.01" value="0.18"></label>
+  <span class="row" style="gap:4px"><button class="btn" id="keyDown" aria-label="Key down">−</button><span id="keyVal">0</span><button class="btn" id="keyUp" aria-label="Key up">+</button></span>
+</section>
+
+<style>
+#guide{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-height:40px;align-items:center}
+#guide span{flex:none;font-weight:800;font-size:18px;padding:4px 10px;border-radius:9px;background:var(--line)}
+#guide span:first-child{background:var(--sa);color:#1b1108}
+#guide em{color:var(--soft);font-style:normal}
+</style>
+<section id="guide" aria-label="Next notes"><em>Next notes appear here</em></section>
+
+<style>
+#recent{display:none;overflow:auto}
+#recent h2{font-size:16px;margin:0 0 6px}
+#recent button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 10px;margin-bottom:6px}
+#recent small{color:var(--soft);display:block}
+</style>
+<aside id="recent"><h2>Recent</h2><div id="recentList"></div></aside>
+
+<style>
+#kb{display:flex;background:#0c0907;border-radius:12px 12px 0 0;overflow:hidden;min-height:150px;padding-bottom:env(safe-area-inset-bottom)}
+#kb canvas{flex:1;display:block;touch-action:none;width:100%;height:100%}
+#kb button{width:30px;border:0;background:#0c0907;color:#f3e9da;font-size:20px}
+/* layouts */
+body.pocket #app{grid-template-rows:auto auto auto auto auto auto 1fr}
+body.pocket #sound,body.pocket #recent{display:none}
+body.pocket #kb{min-height:34vh}
+body.tabletop #app{grid-template-columns:1fr minmax(0,1.1fr);grid-template-rows:auto auto auto auto minmax(0,1fr) var(--hinge) var(--kbh);
+ grid-template-areas:"h h" "now tr" "guide guide" "cmd modes" "sound sound" "gap gap" "kb kb";padding-bottom:0}
+body.tabletop header{grid-area:h}body.tabletop #now{grid-area:now}body.tabletop #transport{grid-area:tr}body.tabletop #guide{grid-area:guide}
+body.tabletop #cmd{grid-area:cmd}body.tabletop #modes{grid-area:modes}body.tabletop #sound{grid-area:sound;align-self:start;overflow:hidden}
+body.tabletop #kb{grid-area:kb;margin:0 -12px;border-radius:0}body.tabletop #recent{display:none}
+body.tabletop #guide span{font-size:24px;padding:6px 14px}
+body.studio #app{grid-template-columns:1fr 260px;grid-template-rows:auto auto auto auto auto auto auto 1fr;
+ grid-template-areas:"h h" "now rec" "guide rec" "cmd rec" "modes rec" "tr rec" "sound rec" "kb kb"}
+body.studio header{grid-area:h}body.studio #now{grid-area:now}body.studio #guide{grid-area:guide}body.studio #cmd{grid-area:cmd}
+body.studio #modes{grid-area:modes}body.studio #transport{grid-area:tr}body.studio #sound{grid-area:sound}
+body.studio #recent{grid-area:rec;display:block}body.studio #kb{grid-area:kb;min-height:38vh}
+@media (max-width:820px){body.studio #app{grid-template-columns:1fr;grid-template-areas:"h" "now" "guide" "cmd" "modes" "tr" "sound" "kb"}body.studio #recent{display:none}}
+</style>
+<section id="kb">
+  <button id="octDown" aria-label="Octave down">‹</button>
+  <canvas id="keys" aria-label="Piano keyboard"></canvas>
+  <button id="octUp" aria-label="Octave up">›</button>
+</section>
+</div>
+
+<style>
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);width:min(560px,92vw);max-height:84vh;padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h2{margin:0 0 10px;font-size:20px}
+dialog .item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+dialog .item button.play{flex:1;text-align:left;background:none;border:0;padding:4px 0}
+dialog .item small{display:block;color:var(--soft)}
+dialog label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+dialog label input[type=range]{max-width:55%}
+dialog p{color:var(--soft);font-size:14px}
+dialog a{color:var(--teal)}
+</style>
+<dialog id="libDlg"><h2>Library</h2><div id="libList"></div><p>Every song you play is saved on this phone and loads instantly next time.</p>
+  <button class="btn" data-close>Done</button></dialog>
+<dialog id="setDlg"><h2>Settings</h2>
+  <label>Key labels <select id="labelSel"><option value="sargam">Sargam</option><option value="western">C D E</option><option value="none">None</option></select></label>
+  <label>Magic Touch: highlight the next key <input type="checkbox" id="guideChk" checked></label>
+  <label>Volume <input type="range" id="vol" min="-30" max="6" step="1" value="0"></label>
+  <label>Keep screen awake while playing <input type="checkbox" id="wakeChk" checked></label>
+  <p id="srcLine">Notes: notesandsargam.com · Timing: LRCLIB synced lyrics · Song lookup: Apple iTunes Search · Piano: Salamander Grand (via Tone.js). Personal use only.</p>
+  <div class="row"><button class="btn" id="clearLib">Clear library</button><button class="btn" data-close>Done</button></div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js"></script>
+<script>
+/* DuoKeys engine: notes page + synced lyrics -> playable arrangement. No DOM, runs in Node for tests. */
+const DK = (() => {
+  'use strict';
+
+  // ---------- LRC ----------
+  function parseLRC(lrc) {
+    const out = [];
+    for (const raw of String(lrc || '').split(/\r?\n/)) {
+      let rest = raw.trim();
+      const times = [];
+      let m;
+      while ((m = rest.match(/^\[([^\]]*)\]/))) {
+        const t = parseTimestamp(m[1]);
+        if (t != null) times.push(t);
+        rest = rest.slice(m[0].length);
+      }
+      const text = rest.trim();
+      for (const t of times) out.push({ time: t, text });
+    }
+    return out.sort((a, b) => a.time - b.time);
+  }
+  function parseTimestamp(tag) {
+    const p = tag.split(':');
+    if (p.length < 2) return null;
+    const min = Number(p[0]);
+    let secStr = p[1];
+    if (p.length === 3) secStr += '.' + p[2];
+    const sec = Number(secStr);
+    if (!Number.isFinite(min) || !Number.isFinite(sec) || p[0].trim() === '') return null;
+    return min * 60 + sec;
+  }
+
+  // ---------- HTML ----------
+  const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', rsquo: '’', lsquo: '‘',
+    rdquo: '”', ldquo: '“', ndash: '–', mdash: '—', prime: '′' };
+  function decodeEntities(s) {
+    return String(s).replace(/&(#x[0-9a-f]+|#[0-9]+|[a-z]+);/gi, (all, body) => {
+      if (body[0] === '#') {
+        const code = body[1] === 'x' || body[1] === 'X' ? parseInt(body.slice(2), 16) : parseInt(body.slice(1), 10);
+        return Number.isFinite(code) ? String.fromCodePoint(code) : all;
+      }
+      return NAMED[body.toLowerCase()] ?? all;
+    }).replace(/\u00a0/g, ' ');
+  }
+  function htmlToText(html) {
+    let s = String(html);
+    s = s.replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, '');
+    s = s.replace(/<\s*br\s*\/?>/gi, '\n');
+    s = s.replace(/<\/\s*(p|div|h[1-6]|li|tr|pre|blockquote)\s*>/gi, '\n');
+    s = s.replace(/<\s*(p|div|h[1-6]|li|tr|pre)\b[^>]*>/gi, '\n');
+    s = s.replace(/<[^>]+>/g, '');
+    return decodeEntities(s);
+  }
+
+  // ---------- Notation ----------
+  const HEADINGS = ['PRELUDE', 'INTRO', 'MUSIC', 'INTERLUDE', 'ANTARA', 'STHAYI', 'STHAI', 'STHAYEE', 'MUKHDA', 'CHORUS',
+    'VERSE', 'CONCLUDE', 'OUTRO', 'ENDING', 'HUMMING', 'ALAAP', 'ALAP', 'BRIDGE', 'PIANO', 'MELODICA', 'FLUTE', 'GUITAR',
+    'VIOLIN', 'KEYBOARD', 'STRINGS', 'SAX', 'HARMONIUM', 'TUNE'];
+  const LETTER_PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  const SARGAM = { S: 0, R: 2, G: 4, M: 5, P: 7, D: 9, N: 11, s: 0, r: 1, g: 3, m: 6, p: 7, d: 8, n: 10 };
+  const SARGAM_DECOR = new Set(",.'’`*|…~-–—{}()[]#^:/ \t0123456789xX");
+  const WESTERN_DECOR = new Set('#b♯♭0123456789|…~-–—.()[] \t:/');
+
+  function headingName(line) {
+    if (line.length > 40) return null;
+    const first = (line.toUpperCase().match(/[A-Z0-9]+/) || [])[0];
+    if (first && HEADINGS.some(h => first.startsWith(h))) return line.replace(/^[\s:\-–—*]+|[\s:\-–—*]+$/g, '').toUpperCase();
+    return null;
+  }
+  function tonicFromLine(line) {
+    if (line.length > 60) return null;
+    const m = line.match(/\b(pitch|scale|key|sa\s*=)\s*[:=\-–]?\s*([A-G])\s*(#|b|♯|♭|sharp|flat)?(?![A-Za-z])/i);
+    if (!m) return null;
+    let pc = LETTER_PC[m[2].toUpperCase()];
+    const acc = (m[3] || '').toLowerCase();
+    if (acc === '#' || acc === '♯' || acc === 'sharp') pc += 1;
+    if (acc === 'b' || acc === '♭' || acc === 'flat') pc -= 1;
+    return ((pc % 12) + 12) % 12;
+  }
+  function isSargamLine(line) {
+    let letters = 0;
+    for (const ch of line) {
+      if (ch in SARGAM) letters++;
+      else if (!SARGAM_DECOR.has(ch)) return false;
+    }
+    return letters >= 2;
+  }
+  function isWesternLine(line) {
+    let letters = 0;
+    for (const ch of line) {
+      if ('ABCDEFG'.includes(ch)) letters++;
+      else if (!WESTERN_DECOR.has(ch)) return false;
+    }
+    return letters >= 3;
+  }
+  function detectMode(lines) {
+    let sa = 0, we = 0;
+    for (const l of lines) {
+      if (isSargamLine(l) && /[SRMPNsrgmpdn]/.test(l)) sa++;
+      if (isWesternLine(l) && /[CEFAB#♯♭]/.test(l)) we++;
+    }
+    return we > sa ? 'western' : 'sargam';
+  }
+
+  /** Notes in one |-group. semi = semitones above Sa. weight 2 = held. */
+  function parseSargamGroup(text) {
+    const c = [...text];
+    const notes = [];
+    let lower = 0, murki = false;
+    const hold = by => { if (notes.length) notes[notes.length - 1].weight += by; };
+    for (let i = 0; i < c.length;) {
+      const ch = c[i];
+      if (ch in SARGAM) {
+        let semi = SARGAM[ch];
+        let label = ','.repeat(lower) + ch;
+        let j = i + 1;
+        if (j < c.length && (c[j] === '#' || c[j] === '^') && (ch === 'M' || ch === 'm')) { semi = 6; label += '#'; j++; }
+        let upper = 0;
+        while (j < c.length && "'’`*".includes(c[j])) { upper++; j++; }
+        label += "'".repeat(upper);
+        semi += 12 * (upper - lower);
+        notes.push({ semi, abs: false, weight: murki ? 0.5 : 1, label });
+        lower = 0;
+        i = j;
+        continue;
+      }
+      if (ch === ',') lower++;
+      else if (ch === '.') {
+        if (c[i + 1] === '.' && c[i + 2] === '.') {
+          hold(1);
+          i += 3;
+          while (c[i] === '.') i++;
+          continue;
+        }
+        if (c[i + 1] in SARGAM) lower++;
+      } else if ('…-–—'.includes(ch)) hold(1);
+      else if (ch === '~') hold(0.5);
+      else if (ch === '{') murki = true;
+      else if (ch === '}') murki = false;
+      i++;
+    }
+    return notes;
+  }
+  function parseWesternGroup(text) {
+    const notes = [];
+    const re = /([A-G])(#|b|♯|♭)?([0-8])?((?:~|-|–|…|\.\.\.)*)/g;
+    let m;
+    while ((m = re.exec(text))) {
+      let pc = LETTER_PC[m[1]], label = m[1];
+      if (m[2]) { const sharp = m[2] === '#' || m[2] === '♯'; pc += sharp ? 1 : -1; label += sharp ? '#' : 'b'; }
+      const h = m[4] || '';
+      const weight = 1 + (h.match(/[-–…]/g) || []).length + 0.5 * (h.match(/~/g) || []).length + (h.split('...').length - 1);
+      if (m[3] != null) notes.push({ semi: 12 * (Number(m[3]) + 1) + pc, abs: true, weight, label: label + m[3] });
+      else notes.push({ semi: (pc + 12) % 12, abs: true, pcOnly: true, weight, label });
+    }
+    return notes;
+  }
+  function noteGroups(line, mode) {
+    if (mode === 'sargam') {
+      if (!isSargamLine(line)) return null;
+      const g = line.split('|').map(parseSargamGroup).filter(n => n.length);
+      return g.length ? g : null;
+    }
+    if (!isWesternLine(line)) return null;
+    const g = [];
+    for (const chunk of line.split('|')) for (const w of chunk.split(/[ \t]+/)) {
+      const n = parseWesternGroup(w);
+      if (n.length) g.push(n);
+    }
+    return g.length ? g : null;
+  }
+
+  /** -> { lines: [{lyric|null, section|null, groups: [[note]]}], tonic: pc|null } */
+  function parseNotation(text) {
+    const raw = String(text).split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    let tonic = null;
+    for (const l of raw) { const t = tonicFromLine(l); if (t != null) { tonic = t; break; } }
+    const mode = detectMode(raw);
+    const lines = [];
+    let pending = null, section = null, lastKind = 'other', prevSung = false;
+    for (const line of raw) {
+      if (tonicFromLine(line) != null) { lastKind = 'other'; continue; }
+      const groups = noteGroups(line, mode);
+      if (groups) {
+        if (pending != null) {
+          lines.push({ lyric: pending, section, groups });
+          pending = null; prevSung = true;
+        } else if (lastKind === 'notes' && prevSung && lines.length) {
+          lines[lines.length - 1].groups.push(...groups);   // wrapped line
+        } else {
+          lines.push({ lyric: null, section, groups });
+          prevSung = false;
+        }
+        lastKind = 'notes';
+      } else {
+        const h = headingName(line);
+        if (h) { section = h; pending = null; prevSung = false; lastKind = 'heading'; }
+        else { pending = line; lastKind = 'lyric'; }
+      }
+    }
+    return { lines, tonic, mode };
+  }
+  const groupWeight = g => Math.max(1, ...g.map(n => n.weight));
+  const lineWeight = l => l.groups.reduce((s, g) => s + groupWeight(g), 0);
+  const noteCount = l => l.groups.reduce((s, g) => s + g.length, 0);
+
+  // ---------- Devanagari -> Latin (enough for matching; vowels are dropped later anyway) ----------
+  const DEV = {
+    'अ': 'a', 'आ': 'aa', 'इ': 'i', 'ई': 'ee', 'उ': 'u', 'ऊ': 'oo', 'ऋ': 'ri', 'ए': 'e', 'ऐ': 'ai', 'ओ': 'o', 'औ': 'au',
+    'ा': 'aa', 'ि': 'i', 'ी': 'ee', 'ु': 'u', 'ू': 'oo', 'ृ': 'ri', 'े': 'e', 'ै': 'ai', 'ो': 'o', 'ौ': 'au', 'ॉ': 'o', 'ॅ': 'e',
+    'ं': 'n', 'ँ': 'n', 'ः': 'h', '्': '', '़': '', 'ऽ': '',
+    'क': 'k', 'ख': 'kh', 'ग': 'g', 'घ': 'gh', 'ङ': 'n', 'च': 'ch', 'छ': 'chh', 'ज': 'j', 'झ': 'jh', 'ञ': 'n',
+    'ट': 't', 'ठ': 'th', 'ड': 'd', 'ढ': 'dh', 'ण': 'n', 'त': 't', 'थ': 'th', 'द': 'd', 'ध': 'dh', 'न': 'n',
+    'प': 'p', 'फ': 'ph', 'ब': 'b', 'भ': 'bh', 'म': 'm', 'य': 'y', 'र': 'r', 'ल': 'l', 'व': 'v',
+    'श': 'sh', 'ष': 'sh', 'स': 's', 'ह': 'h', 'क़': 'q', 'ख़': 'kh', 'ग़': 'g', 'ज़': 'z', 'ड़': 'r', 'ढ़': 'rh', 'फ़': 'f',
+    // Gurmukhi (Punjabi lines in Bollywood songs)
+    'ਅ': 'a', 'ਆ': 'aa', 'ਇ': 'i', 'ਈ': 'ee', 'ਉ': 'u', 'ਊ': 'oo', 'ਏ': 'e', 'ਐ': 'ai', 'ਓ': 'o', 'ਔ': 'au',
+    'ਾ': 'aa', 'ਿ': 'i', 'ੀ': 'ee', 'ੁ': 'u', 'ੂ': 'oo', 'ੇ': 'e', 'ੈ': 'ai', 'ੋ': 'o', 'ੌ': 'au', 'ੰ': 'n', 'ਂ': 'n', '੍': '', 'ੱ': '',
+    'ਕ': 'k', 'ਖ': 'kh', 'ਗ': 'g', 'ਘ': 'gh', 'ਚ': 'ch', 'ਛ': 'chh', 'ਜ': 'j', 'ਝ': 'jh', 'ਟ': 't', 'ਠ': 'th', 'ਡ': 'd',
+    'ਢ': 'dh', 'ਣ': 'n', 'ਤ': 't', 'ਥ': 'th', 'ਦ': 'd', 'ਧ': 'dh', 'ਨ': 'n', 'ਪ': 'p', 'ਫ': 'ph', 'ਬ': 'b', 'ਭ': 'bh',
+    'ਮ': 'm', 'ਯ': 'y', 'ਰ': 'r', 'ਲ': 'l', 'ਵ': 'v', 'ਸ': 's', 'ਹ': 'h', 'ੜ': 'r', 'ਸ਼': 'sh', 'ਜ਼': 'z', 'ਫ਼': 'f'
+  };
+  function transliterate(s) {
+    s = String(s).normalize('NFC');
+    let out = '';
+    for (const ch of s) out += DEV[ch] ?? ch;
+    return out;
+  }
+
+  // ---------- Hinglish fuzzy matching ----------
+  function normalize(s) {
+    s = transliterate(s).replace(/[ṁṃ]/g, 'n').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    return s.replace(/[^a-z]+/g, ' ').trim();
+  }
+  const PAIRS = [['ph', 'f'], ['kh', 'k'], ['gh', 'g'], ['bh', 'b'], ['dh', 'd'], ['th', 't'], ['sh', 's'], ['chh', 'c'],
+    ['ch', 'c'], ['jh', 'j'], ['w', 'v'], ['z', 'j'], ['q', 'k'], ['x', 'ks'], ['ee', 'i'], ['oo', 'u']];
+  const VOW = new Set('aeiouy');
+  function wordSkeleton(w) {
+    for (const [a, b] of PAIRS) w = w.split(a).join(b);
+    if (w.length > 2 && w.endsWith('n') && VOW.has(w[w.length - 2])) w = w.slice(0, -1);
+    let out = '';
+    for (let i = 0; i < w.length; i++) {
+      const ch = w[i];
+      if (VOW.has(ch)) continue;
+      if (ch === 'n' && i + 1 < w.length && !VOW.has(w[i + 1])) continue;
+      if (ch === 'h' && i > 0) continue;
+      if (out.endsWith(ch)) continue;
+      out += ch;
+    }
+    return out || 'v';
+  }
+  const skeleton = s => normalize(s).split(' ').filter(Boolean).map(wordSkeleton).join(' ');
+  function bigrams(s) {
+    const d = new Map();
+    if (s.length < 2) { if (s) d.set(s, 1); return d; }
+    for (let i = 0; i < s.length - 1; i++) { const k = s.slice(i, i + 2); d.set(k, (d.get(k) || 0) + 1); }
+    return d;
+  }
+  function dice(a, b) {
+    let total = 0, common = 0;
+    for (const v of a.values()) total += v;
+    for (const v of b.values()) total += v;
+    for (const [k, v] of a) common += Math.min(v, b.get(k) || 0);
+    return total ? 2 * common / total : 0;
+  }
+  function similarity(a, b) {
+    const sa = skeleton(a), sb = skeleton(b);
+    if (!sa || !sb) return 0;
+    const bg = dice(bigrams(sa.replace(/ /g, '')), bigrams(sb.replace(/ /g, '')));
+    const wa = new Set(sa.split(' ')), wb = new Set(sb.split(' '));
+    let inter = 0;
+    for (const w of wa) if (wb.has(w)) inter++;
+    return 0.65 * bg + 0.35 * inter / Math.max(1, Math.min(wa.size, wb.size));
+  }
+
+  // ---------- Harmony ----------
+  const CANDS = {
+    major: [[0, [0, 4, 7], .30], [5, [5, 9, 0], .20], [7, [7, 11, 2], .20], [9, [9, 0, 4], .15], [2, [2, 5, 9], .07], [4, [4, 7, 11], .05]],
+    minor: [[0, [0, 3, 7], .30], [5, [5, 8, 0], .20], [7, [7, 11, 2], .15], [7, [7, 10, 2], .08], [8, [8, 0, 3], .15], [3, [3, 7, 10], .10], [10, [10, 2, 5], .12]]
+  };
+  const rel = (p, t) => (((p - t) % 12) + 12) % 12;
+  function isMinor(melody, tonic) {
+    let k = 0, s = 0;
+    for (const n of melody) { const r = rel(n.pitch, tonic); if (r === 3) k += n.dur; if (r === 4) s += n.dur; }
+    return k > s;
+  }
+  function accompaniment(melody, segments, tonic, minor, vel = 60) {
+    const cands = CANDS[minor ? 'minor' : 'major'];
+    const out = [];
+    let prevRoot = null;
+    for (const [a, b] of segments) {
+      if (b - a <= 0.15) continue;
+      const notes = melody.filter(n => n.time >= a - 0.01 && n.time < b);
+      if (!notes.length) continue;
+      const total = notes.reduce((s, n) => s + n.dur, 0);
+      let best = cands[0], bestScore = -Infinity;
+      for (const c of cands) {
+        let fit = 0;
+        for (const n of notes) if (c[1].includes(rel(n.pitch, tonic))) fit += n.dur;
+        let score = fit / Math.max(total, 1e-3) + c[2];
+        if (c[1].includes(rel(notes[0].pitch, tonic))) score += 0.15;
+        if (c[0] === prevRoot) score -= 0.05;
+        if (score > bestScore) { bestScore = score; best = c; }
+      }
+      prevRoot = best[0];
+      const len = (b - a) * 0.98;
+      let bass = 36 + (best[0] + tonic) % 12;
+      if (bass < 40) bass += 12;
+      out.push({ time: a, dur: len, pitch: bass, vel: vel + 4, hand: 'L' });
+      for (const t of best[1]) {
+        let p = 48 + (t + tonic) % 12;
+        if (p < 53) p += 12;
+        out.push({ time: a, dur: len, pitch: p, vel: vel - 8, hand: 'L' });
+      }
+    }
+    return out;
+  }
+
+  // ---------- Arranger ----------
+  const median = xs => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b); const h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
+
+  function match(sheet, lyrics, opts = {}) {
+    const threshold = opts.threshold ?? 0.34;
+    const sorted = [...lyrics].sort((a, b) => a.time - b.time);
+    const texts = sorted.map(l => l.text);
+    const sung = sorted.map((_, i) => i).filter(i => normalize(texts[i]) !== '');
+    const cands = sheet.lines.map((l, i) => i).filter(i => sheet.lines[i].lyric != null);
+    if (!sung.length || !cands.length) return { matches: [], sung: sung.length };
+    const fallbackEnd = t => (opts.duration && opts.duration > t) ? Math.min(opts.duration, t + 10) : t + 6;
+    const matches = [];
+    let prev = null;
+    for (const i of sung) {
+      const t = sorted[i].time;
+      const next = i + 1 < sorted.length ? sorted[i + 1].time : fallbackEnd(t);
+      const span = Math.max(0.4, next - t);
+      let best = null;
+      for (const c of cands) {
+        const sim = similarity(texts[i], sheet.lines[c].lyric);
+        let score = sim;
+        if (prev != null) {
+          if (cands.indexOf(c) === cands.indexOf(prev) + 1) score += 0.08;
+          else if (c > prev) score += 0.02;
+        }
+        if (!best || score > best.score) best = { c, sim, score };
+      }
+      if (best && best.sim >= threshold) {
+        matches.push({ lyricIndex: i, line: best.c, start: t, span, sim: best.sim });
+        prev = best.c;
+      }
+    }
+    return { matches, sung: sung.length };
+  }
+
+  function matchQuality(sheet, lyrics, opts) {
+    const r = match(sheet, lyrics, opts);
+    if (!r.sung) return 0;
+    const avg = r.matches.length ? r.matches.reduce((s, m) => s + m.sim, 0) / r.matches.length : 0;
+    return r.matches.length / r.sung * 0.7 + avg * 0.3;
+  }
+
+  function makePlacer(saMidi) {
+    const P = { melody: [], segments: [], typical: 0.45, last: saMidi + 4 };
+    P.resolve = n => {
+      let p;
+      if (!n.abs) p = saMidi + n.semi;
+      else if (!n.pcOnly) p = n.semi;
+      else p = n.semi + 12 * Math.round((P.last - n.semi) / 12);
+      P.last = p;
+      return p;
+    };
+    P.place = (line, start, slot) => {
+      let t = start;
+      line.groups.forEach((g, gi) => {
+        let gd = slot * groupWeight(g);
+        if (gi === line.groups.length - 1) gd += slot * 0.5;
+        const tw = g.reduce((s, n) => s + n.weight, 0);
+        for (const n of g) {
+          const d = gd * n.weight / Math.max(tw, 1e-3);
+          P.melody.push({ time: t, dur: Math.max(0.08, d * 0.95), pitch: P.resolve(n), vel: line.lyric == null ? 80 : 92, hand: 'R', label: n.label });
+          t += d;
+        }
+      });
+      const length = t - start;
+      const pieces = Math.max(1, Math.round(length / Math.max(P.typical * 4, 1)));
+      const step = length / pieces;
+      for (let k = 0; k < pieces; k++) P.segments.push([start + k * step, start + (k + 1) * step]);
+      return t;
+    };
+    return P;
+  }
+
+  function arrangeTimed(sheet, matches, opts, P) {
+    const typical = Math.min(1.2, Math.max(0.18, median(matches.map(m => m.span * 0.92 / (lineWeight(sheet.lines[m.line]) + 0.5))) ?? 0.45));
+    P.typical = typical;
+    const occupied = [];
+    matches.forEach((m, k) => {
+      const line = sheet.lines[m.line];
+      const slot = Math.max(0.1, Math.min(m.span * 0.92 / (lineWeight(line) + 0.5), typical * 1.35));
+      const end = P.place(line, m.start, slot);
+      const limit = k + 1 < matches.length ? matches[k + 1].start : end;
+      occupied.push([m.start, Math.max(m.start, Math.min(end, limit))]);
+    });
+    // Instrumental blocks in page order: 0 before singing, 1 between, 2 after.
+    const blocks = [];
+    let seenSung = false, cur = [];
+    for (const l of sheet.lines) {
+      if (l.lyric == null) cur.push(l);
+      else { if (cur.length) blocks.push([seenSung ? 1 : 0, cur]); cur = []; seenSung = true; }
+    }
+    if (cur.length) blocks.push([seenSung ? 2 : 0, cur]);
+    const first = occupied.length ? occupied[0][0] : 0;
+    const lastEnd = Math.max(0, ...occupied.map(o => o[1]));
+    const ordered = [...occupied].sort((a, b) => a[0] - b[0]);
+    const gaps = [];
+    for (let i = 0; i + 1 < ordered.length; i++) if (ordered[i + 1][0] - ordered[i][1] >= 2.5) gaps.push([ordered[i][1], ordered[i + 1][0]]);
+    let gp = 0;
+    const placeBlock = (lines, t, slot) => { for (const l of lines) t = P.place(l, t, slot) + slot * 0.5; };
+    for (const [kind, lines] of blocks) {
+      const w = lines.reduce((s, l) => s + lineWeight(l) + 0.5, 0);
+      if (kind === 0) {
+        const avail = first - 0.25;
+        if (avail <= 0.8) continue;
+        const slot = Math.min(typical, avail / w);
+        placeBlock(lines, Math.max(0, first - 0.25 - w * slot), slot);
+      } else if (kind === 1) {
+        while (gp < gaps.length) {
+          const [a, b] = gaps[gp++];
+          const room = b - a - 0.6;
+          if (room >= w * typical * 0.6) { placeBlock(lines, a + 0.3, Math.min(typical, room / w)); break; }
+        }
+      } else {
+        const songEnd = opts.duration ?? lastEnd + w * typical + 1;
+        const room = songEnd - lastEnd - 0.5;
+        if (room > 1) placeBlock(lines, lastEnd + 0.3, Math.min(typical, room / w));
+      }
+    }
+  }
+
+  /** -> { arrangement, report } */
+  function arrange(sheet, lyrics, meta = {}, opts = {}) {
+    if (!sheet.lines.some(l => noteCount(l) > 0)) throw new Error('The notes page had no notes I could read.');
+    const tonic = opts.tonic ?? sheet.tonic ?? 0;
+    const P = makePlacer(tonic <= 5 ? 60 + tonic : 48 + tonic);
+    const r = lyrics && lyrics.length ? match(sheet, lyrics, opts) : { matches: [], sung: 0 };
+    const timed = r.matches.length > 0;
+    if (timed) arrangeTimed(sheet, r.matches, opts, P);
+    else { P.typical = 0.45; let t = 0.5; for (const l of sheet.lines) if (noteCount(l)) t = P.place(l, t, 0.45) + 0.45; }
+
+    const mean = P.melody.reduce((s, n) => s + n.pitch, 0) / Math.max(1, P.melody.length);
+    let shift = 0;
+    while (mean + shift < 57) shift += 12;
+    while (mean + shift > 79) shift -= 12;
+    if (shift) for (const n of P.melody) n.pitch += shift;
+    P.melody.sort((a, b) => a.time - b.time);
+    for (let i = 0; i + 1 < P.melody.length; i++) {
+      const a = P.melody[i], next = P.melody[i + 1].time;
+      if (next > a.time + 0.02 && a.time + a.dur > next - 0.01) a.dur = Math.max(0.06, next - 0.01 - a.time);
+    }
+    const minor = isMinor(P.melody, tonic);
+    const labels = P.melody.map(n => n.label);
+    const melody = P.melody.map(({ label, ...e }) => e);
+    let events = melody.slice();
+    if (opts.accompaniment !== false) events = events.concat(accompaniment(melody, P.segments, tonic, minor));
+    events.sort((a, b) => a.time - b.time || a.pitch - b.pitch);
+    const duration = Math.max(0, ...events.map(e => e.time + e.dur));
+    return {
+      arrangement: { id: meta.id || meta.title || 'song', title: meta.title || 'Song', artist: meta.artist || '', source: meta.source || null,
+        tonic, minor, events, labels, duration, created: Date.now() },
+      report: { sung: r.sung, matched: r.matches.length, timed }
+    };
+  }
+
+  // ---------- Magic Touch ----------
+  function magicSteps(arr) {
+    const mel = arr.events.filter(e => e.hand === 'R').sort((a, b) => a.time - b.time);
+    const left = arr.events.filter(e => e.hand === 'L');
+    const steps = [];
+    for (let i = 0; i < mel.length;) {
+      const pitches = [mel[i].pitch];
+      let j = i + 1;
+      while (j < mel.length && mel[j].time - mel[i].time < 0.03) pitches.push(mel[j++].pitch);
+      const lo = i === 0 ? -Infinity : mel[i].time - 0.001;
+      const hi = j < mel.length ? mel[j].time - 0.001 : Infinity;
+      for (const e of left) if (e.time >= lo && e.time < hi) pitches.push(e.pitch);
+      steps.push({ pitches: [...new Set(pitches)].sort((a, b) => a - b), melody: mel[i].pitch, label: arr.labels[i] || '', time: mel[i].time });
+      i = j;
+    }
+    return steps;
+  }
+
+  // ---------- Commands ----------
+  function commandOnly(s) {
+    const has = (...w) => w.some(x => s.includes(x));
+    if (has('magic touch', 'magic mode')) return { type: 'mode', value: 'magic' };
+    if (has('ai pianist', 'auto play', 'autoplay', 'by itself')) return { type: 'mode', value: 'ai' };
+    if (has('manual', 'free play', 'freeplay', 'let me play')) return { type: 'mode', value: 'manual' };
+    if (has('grand piano')) return { type: 'instrument', value: 'piano' };
+    if (has('electric piano', 'e-piano', 'rhodes')) return { type: 'instrument', value: 'epiano' };
+    if (s === 'organ' || has('switch to organ', 'use organ', 'organ sound')) return { type: 'instrument', value: 'organ' };
+    if (s === 'synth' || has('switch to synth', 'use synth', 'synth sound', 'synthesizer')) return { type: 'instrument', value: 'synth' };
+    if (has('show next notes', 'show notes', 'guide on', 'show me the notes', 'next notes')) return { type: 'guide', value: true };
+    if (has('hide notes', 'guide off')) return { type: 'guide', value: false };
+    if (has('sustain off', 'no sustain', 'less sustain')) return { type: 'sustain', value: false };
+    if (has('sustain', 'pedal')) return { type: 'sustain', value: true };
+    if (has('more reverb', 'more echo')) return { type: 'reverb', value: 0.12 };
+    if (has('less reverb', 'less echo', 'no reverb')) return { type: 'reverb', value: -0.12 };
+    if (has('louder', 'volume up')) return { type: 'volume', value: 3 };
+    if (has('softer', 'quieter', 'volume down')) return { type: 'volume', value: -3 };
+    const pct = s.match(/(\d{2,3})\s*%/);
+    if (pct) return { type: 'setTempo', value: Number(pct[1]) / 100 };
+    if (has('original speed', 'normal speed', 'normal tempo')) return { type: 'setTempo', value: 1 };
+    if (has('much slower')) return { type: 'tempo', value: 0.75 };
+    if (has('slower', 'slow down', 'dheere', 'more emotional')) return { type: 'tempo', value: 0.88 };
+    if (has('much faster')) return { type: 'tempo', value: 1.3 };
+    if (s === 'faster' || has('make it faster', 'speed up', 'tez karo', 'jaldi')) return { type: 'tempo', value: 1.12 };
+    if (has('transpose up', 'key up')) return { type: 'transpose', value: 1 };
+    if (has('transpose down', 'key down')) return { type: 'transpose', value: -1 };
+    if (has('start again', 'from the beginning', 'restart', 'phir se', 'dobara')) return { type: 'restart' };
+    if (s === 'resume' || s === 'continue' || has('keep playing')) return { type: 'resume' };
+    if (s === 'stop' || has('stop playing', 'roko', 'band karo')) return { type: 'stop' };
+    if (s === 'pause' || has('pause', 'ruko')) return { type: 'pause' };
+    return null;
+  }
+  function stripPlay(raw) {
+    let name = raw, found = false;
+    for (const p of ['can you play ', 'could you play ', 'please play ', 'play me ', 'play the song ', 'play song ', 'play ', 'bajao ', 'chalao ']) {
+      if (name.toLowerCase().startsWith(p)) { name = name.slice(p.length); found = true; break; }
+    }
+    if (name.toLowerCase() === 'play') return ['', true];
+    for (const suf of [' bajao', ' chalao', ' please', ' for me', ' on piano', ' on the piano', ' song']) {
+      if (name.toLowerCase().endsWith(suf)) { name = name.slice(0, -suf.length); if (suf === ' bajao' || suf === ' chalao') found = true; }
+    }
+    return [name.replace(/^[\s\p{P}]+|[\s\p{P}]+$/gu, ''), found];
+  }
+  function parseCommand(input) {
+    const raw = String(input).trim();
+    if (!raw) return { type: 'unknown' };
+    const [name, played] = stripPlay(raw);
+    if (played) return commandOnly(name.toLowerCase()) || (name ? { type: 'play', value: name } : { type: 'resume' });
+    return commandOnly(raw.toLowerCase()) || { type: 'play', value: name || raw };
+  }
+
+  const cleanTitle = t => String(t).replace(/\s*[\(\[][^\)\]]*[\)\]]/g, '').split(' - ')[0].trim();
+
+  return { parseLRC, decodeEntities, htmlToText, parseNotation, parseSargamGroup, parseWesternGroup, isSargamLine,
+    transliterate, normalize, skeleton, similarity, match, matchQuality, arrange, magicSteps, parseCommand, cleanTitle, lineWeight };
+})();
+
+
+</script>
+<script>
+{
+'use strict';
+const $ = id => document.getElementById(id);
+const SAMPLES = 'https://tonejs.github.io/audio/salamander/';
+const LIB_KEY = 'duokeys.library.v1', PREF_KEY = 'duokeys.prefs.v1';
+const SARGAM = ['S', 'r', 'R', 'g', 'G', 'M', 'M#', 'P', 'd', 'D', 'n', 'N'];
+const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+
+const S = {
+  song: null, steps: [], mode: 'ai', playing: false, tempo: 1, transpose: 0, sustain: false,
+  labels: 'sargam', guide: true, layout: 'auto', octave: 0, magicIdx: 0, wake: true,
+  pressed: new Map(), magicKeys: new Set(), sustained: new Set(), library: []
+};
+
+// ---------- storage ----------
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }
+};
+S.library = store.get(LIB_KEY, []);
+Object.assign(S, store.get(PREF_KEY, {}));
+const savePrefs = () => store.set(PREF_KEY, { labels: S.labels, guide: S.guide, layout: S.layout, wake: S.wake });
+
+function saveSong(a) {
+  S.library = [a, ...S.library.filter(x => x.id !== a.id)].slice(0, 60);
+  while (!store.set(LIB_KEY, S.library) && S.library.length > 1) S.library.pop();
+  renderLibrary();
+}
+
+// ---------- status ----------
+function status(msg, busy = false) { const el = $('status'); el.textContent = msg; el.classList.toggle('busy', busy); }
+
+// ---------- audio ----------
+const A = {
+  started: false, loaded: false, inst: 'piano', seq: null, live: null, reverb: null,
+  async start() {
+    if (this.started) return;
+    this.started = true;
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}   // play even with the silent switch on
+    await Tone.start();
+    this.reverb = new Tone.Reverb({ decay: 2.6, wet: Number($('reverb').value) }).toDestination();
+    this.setInstrument(this.inst);
+  },
+  make(kind, onload) {
+    if (kind === 'piano') {
+      const urls = { A0: 'A0.mp3', C8: 'C8.mp3' };
+      for (let o = 1; o <= 7; o++) Object.assign(urls, { ['C' + o]: `C${o}.mp3`, ['D#' + o]: `Ds${o}.mp3`, ['F#' + o]: `Fs${o}.mp3`, ['A' + o]: `A${o}.mp3` });
+      return new Tone.Sampler({ urls, baseUrl: SAMPLES, release: 1.2, onload });
+    }
+    setTimeout(onload, 0);
+    if (kind === 'epiano') return new Tone.PolySynth(Tone.FMSynth, { harmonicity: 3, modulationIndex: 6, envelope: { attack: 0.005, decay: 1.2, sustain: 0.15, release: 1.2 }, volume: -10 });
+    if (kind === 'organ') return new Tone.PolySynth(Tone.AMSynth, { harmonicity: 2, envelope: { attack: 0.02, decay: 0.1, sustain: 0.9, release: 0.3 }, volume: -14 });
+    return new Tone.PolySynth(Tone.Synth, { oscillator: { type: 'fatsawtooth', count: 3, spread: 20 }, envelope: { attack: 0.01, decay: 0.3, sustain: 0.4, release: 0.6 }, volume: -18 });
+  },
+  setInstrument(kind) {
+    this.inst = kind;
+    if (!this.started) return;
+    const old = [this.seq, this.live];
+    let n = 0;
+    const done = () => { if (++n === 2) { this.loaded = true; if (S.pendingPlay && S.song) { S.pendingPlay = false; play(); } else if (kind === 'piano' && !S.song) status('Piano ready. Say a song name.'); } };
+    this.loaded = false;
+    if (kind === 'piano') status('Loading the grand piano…', true);
+    this.seq = this.make(kind, done).connect(this.reverb);
+    this.live = this.make(kind, done).connect(this.reverb);
+    old.forEach(o => { if (o) { try { o.releaseAll(); } catch {} setTimeout(() => o.dispose(), 1500); } });
+  },
+  note: p => Tone.Frequency(p, 'midi').toFrequency(),
+  liveOn(p, vel = 0.85) { if (this.live && this.loaded) this.live.triggerAttack(this.note(p), Tone.now(), vel); },
+  liveOff(p) { if (this.live && this.loaded) this.live.triggerRelease(this.note(p), Tone.now() + 0.01); },
+  liveAllOff() { try { this.live && this.live.releaseAll(); } catch {} }
+};
+
+// ---------- scheduler: notes are timed on the audio clock ----------
+const P = {
+  pos: 0, anchor: 0, rate: 1, idx: 0, timer: null,
+  now() { return S.playing ? this.pos + (Tone.now() - this.anchor) * this.rate : this.pos; },
+  play() {
+    if (!S.song || !A.loaded) return false;
+    if (this.pos >= S.song.duration) this.pos = 0;
+    this.anchor = Tone.now() + 0.06;
+    this.idx = S.song.events.findIndex(e => e.time >= this.pos - 0.001);
+    if (this.idx < 0) this.idx = S.song.events.length;
+    S.playing = true;
+    clearInterval(this.timer);
+    this.timer = setInterval(() => this.tick(), 25);
+    return true;
+  },
+  tick() {
+    const song = S.song, now = this.now(), horizon = now + 0.15 * this.rate;
+    while (this.idx < song.events.length && song.events[this.idx].time < horizon) {
+      const e = song.events[this.idx++];
+      if (e.time < now - 0.05) continue;
+      const when = this.anchor + (e.time - this.pos) / this.rate;
+      A.seq.triggerAttackRelease(A.note(e.pitch + S.transpose), Math.max(0.05, e.dur / this.rate), Math.max(when, Tone.now()), e.vel / 127);
+    }
+    if (now > song.duration + 0.8) { stop(); status(`Finished ${song.title}. Say “start again” or another song.`); }
+  },
+  pause() {
+    this.pos = this.now();
+    S.playing = false;
+    clearInterval(this.timer);
+    try { A.seq && A.seq.releaseAll(); } catch {}
+  },
+  seek(t) { const was = S.playing; if (was) this.pause(); this.pos = Math.max(0, t); if (was) this.play(); },
+  setRate(r) { if (S.playing) { this.pos = this.now(); this.anchor = Tone.now(); } this.rate = r; }
+};
+
+// ---------- transport ----------
+let wakeLock = null;
+async function keepAwake(on) {
+  try {
+    if (on && S.wake && 'wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); }
+    if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
+  } catch {}
+}
+function play() {
+  if (!S.song) { status('Say a song name first.'); return; }
+  if (!A.loaded) { S.pendingPlay = true; status('Loading the grand piano, it will start in a moment…', true); return; }
+  if (S.mode !== 'ai') setMode('ai', true);
+  if (P.play()) { keepAwake(true); mediaSession(); }
+  renderTransport();
+}
+function pause() { if (!S.playing) return; P.pause(); keepAwake(false); renderTransport(); mediaSession(); }
+function stop() { P.pause(); P.pos = 0; S.magicIdx = 0; releaseMagic(); keepAwake(false); renderTransport(); mediaSession(); }
+function restart() { P.seek(0); S.magicIdx = 0; releaseMagic(); if (S.mode === 'ai') play(); else status('Back to the start.'); }
+function togglePlay() { S.playing ? pause() : play(); }
+
+function setMode(m, quiet) {
+  if (m !== 'ai' && S.playing) pause();
+  releaseMagic();
+  for (const p of S.pressed.values()) A.liveOff(p);
+  S.pressed.clear();
+  S.mode = m;
+  if (m === 'magic') {
+    const i = S.steps.findIndex(s => s.time >= P.pos - 0.01);
+    S.magicIdx = i < 0 ? 0 : i;
+    if (!quiet) status(S.song ? 'Magic Touch: tap any key to play the next note.' : 'Magic Touch: pick a song first.');
+  } else if (m === 'manual' && !quiet) status('Free play: every key plays its own note.');
+  else if (!quiet) status(S.song ? 'AI Pianist ready. Press play.' : 'AI Pianist: say a song name.');
+  document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+}
+function setTempo(v) { S.tempo = Math.max(0.4, Math.min(1.6, v)); P.setRate(S.tempo); $('tempo').value = S.tempo; $('tempoVal').textContent = Math.round(S.tempo * 100) + '%'; }
+function setTranspose(v) {
+  const nv = Math.max(-6, Math.min(6, v));
+  if (nv === S.transpose) return;
+  const was = S.playing;
+  if (was) P.pause();
+  S.transpose = nv;
+  $('keyVal').textContent = (nv > 0 ? '+' : '') + nv;
+  if (was) P.play();
+  layoutKeys();
+  status(`Key ${nv > 0 ? '+' : ''}${nv}.`);
+}
+function setSustain(on) {
+  S.sustain = on;
+  $('sustainBtn').classList.toggle('on', on);
+  $('sustainBtn').setAttribute('aria-pressed', on);
+  if (!on) { for (const p of S.sustained) A.liveOff(p); S.sustained.clear(); }
+}
+
+// ---------- song pipeline ----------
+function jsonp(url, param = 'callback') {
+  return new Promise((resolve, reject) => {
+    const cb = 'dk' + Math.random().toString(36).slice(2);
+    const s = document.createElement('script');
+    const done = () => { clearTimeout(t); delete window[cb]; s.remove(); };
+    const t = setTimeout(() => { done(); reject(new Error('timeout')); }, 12000);
+    window[cb] = d => { done(); resolve(d); };
+    s.onerror = () => { done(); reject(new Error('blocked')); };
+    s.src = url + '&' + param + '=' + cb;
+    document.head.appendChild(s);
+  });
+}
+async function getJSON(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+const q = o => Object.entries(o).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
+
+async function lookupSong(query) {
+  const d = await jsonp('https://itunes.apple.com/search?' + q({ term: query, entity: 'song', country: 'in', limit: 8 }));
+  let best = null, bestScore = -1;
+  for (const t of d.results || []) {
+    if (!t.trackName) continue;
+    let s = DK.similarity(DK.cleanTitle(t.trackName), query);
+    if (/bollywood|indian/i.test(t.primaryGenreName || '')) s += 0.15;
+    if (s > bestScore) { bestScore = s; best = t; }
+  }
+  if (bestScore < 0.4) return null;   // unrelated result: keep the user's own words
+  return best && { title: best.trackName, artist: best.artistName || '', duration: best.trackTimeMillis ? best.trackTimeMillis / 1000 : null };
+}
+
+async function syncedLyrics(title, artist, duration) {
+  let cands = [];
+  for (const params of [{ track_name: title }, { q: `${title} ${(artist || '').split(/[,&]/)[0]}` }]) {
+    const found = await getJSON('https://lrclib.net/api/search?' + q(params));
+    cands = found.filter(t => t.syncedLyrics);
+    if (cands.length) break;
+  }
+  if (!cands.length) return null;
+  const a = (artist || '').toLowerCase();
+  const score = t => {
+    let s = DK.similarity(t.trackName || '', title);
+    if (duration && t.duration) { const dd = Math.abs(duration - t.duration); s += dd <= 3 ? 0.6 : dd <= 10 ? 0.2 : -0.3; }
+    if ((t.artistName || '').toLowerCase().split(/[^a-z]+/).some(w => w.length > 2 && a.includes(w))) s += 0.3;
+    return s;
+  };
+  cands.sort((x, y) => score(y) - score(x));
+  const lines = DK.parseLRC(cands[0].syncedLyrics);
+  return lines.length ? lines : null;
+}
+
+async function notesPages(title, query) {
+  const posts = [];
+  let reached = false;
+  for (const term of query.toLowerCase() === title.toLowerCase() ? [title] : [title, query]) {
+    try {
+      const found = await jsonp('https://notesandsargam.com/wp-json/wp/v2/posts?' + q({ search: term, per_page: 10, _fields: 'link,title,content' }), '_jsonp');
+      reached = true;
+      posts.push(...found);
+    } catch {}
+  }
+  if (!reached) throw new Error(window.self !== window.top
+    ? 'This preview can’t reach the song websites. Open DuoKeys from your GitHub Pages link instead.'
+    : 'Couldn’t reach notesandsargam.com. Check your connection.');
+  const seen = new Set();
+  return posts.filter(p => !seen.has(p.link) && seen.add(p.link))
+    .map(p => ({ url: p.link, title: DK.decodeEntities(p.title.rendered), html: p.content.rendered }))
+    .map(p => ({ ...p, sim: DK.similarity(p.title, title) }))
+    .filter(p => p.sim >= 0.45).sort((a, b) => b.sim - a.sim).slice(0, 4);
+}
+
+async function buildSong(query) {
+  status(`Looking up “${query}”…`, true);
+  let info = null;
+  try { info = await lookupSong(query); } catch {}
+  info = info || { title: query, artist: '', duration: null };
+  const title = DK.cleanTitle(info.title);
+  status(`Finding notes and timing for ${title}…`, true);
+  let lyricsNote = '';
+  const lyricsP = syncedLyrics(title, info.artist, info.duration).catch(() => { lyricsNote = ' (Couldn’t reach LRCLIB for timing.)'; return null; });
+  const [lyrics, pages] = await Promise.all([lyricsP, notesPages(title, query)]);
+  const sheets = pages.map(p => ({ p, sheet: DK.parseNotation(DK.htmlToText(p.html)) })).filter(x => x.sheet.lines.length);
+  if (!sheets.length) throw new Error(`Couldn’t find notes for “${title}” on notesandsargam.com.`);
+  let best = sheets[0];
+  if (lyrics) {
+    const scored = sheets.map(x => [x, DK.matchQuality(x.sheet, lyrics, { duration: info.duration })]).sort((a, b) => b[1] - a[1]);
+    if (scored[0][1] < 0.25) throw new Error(`The notes I found don’t match “${title}”, so I won’t guess.`);
+    best = scored[0][0];
+  }
+  status(`Arranging ${title}…`, true);
+  const id = (title + '|' + info.artist).toLowerCase();
+  const { arrangement, report } = DK.arrange(best.sheet, lyrics, { id, title, artist: info.artist, source: best.p.url }, { duration: info.duration });
+  let msg;
+  if (!report.timed) msg = `Playing ${title} at a steady tempo: no synced lyrics found, so the rhythm is approximate.${lyricsNote}`;
+  else msg = `Playing ${title}. Matched ${report.matched} of ${report.sung} lyric lines.` + (report.matched / report.sung < 0.6 ? ' Some parts may be silent.' : '');
+  return { arrangement, msg };
+}
+
+let loadSeq = 0;
+async function loadAndPlay(name) {
+  const mine = ++loadSeq;
+  const cleaned = DK.cleanTitle(name);
+  const saved = S.library.map(a => [a, DK.similarity(a.title, cleaned)]).filter(x => x[1] >= 0.85).sort((a, b) => b[1] - a[1])[0];
+  if (saved) { openSong(saved[0], true); status(`Playing ${saved[0].title}.`); return; }
+  try {
+    const { arrangement, msg } = await buildSong(name);
+    if (mine !== loadSeq) return;
+    saveSong(arrangement);
+    openSong(arrangement, true);
+    status(msg);
+  } catch (e) {
+    if (mine !== loadSeq) return;
+    status(e.message || 'Something went wrong.');
+  }
+}
+
+function openSong(a, autoplay) {
+  stop();
+  S.song = a;
+  S.steps = DK.magicSteps(a);
+  S.magicIdx = 0;
+  S.octave = 0;
+  $('title').textContent = a.title;
+  $('artist').textContent = a.artist;
+  $('seek').max = a.duration.toFixed(2);
+  renderRecent();
+  layoutKeys();
+  if (autoplay) {
+    if (S.mode === 'manual') setMode('ai', true);
+    if (S.mode === 'ai') play(); else status(`Magic Touch: tap any key to play the next note of ${a.title}.`);
+  }
+  mediaSession();
+}
+
+// ---------- commands ----------
+function handle(text) {
+  const c = DK.parseCommand(text);
+  switch (c.type) {
+    case 'play': loadAndPlay(c.value); break;
+    case 'pause': pause(); break;
+    case 'resume': play(); break;
+    case 'stop': stop(); break;
+    case 'restart': restart(); break;
+    case 'tempo': setTempo(S.tempo * c.value); status(`Tempo ${Math.round(S.tempo * 100)}%.`); break;
+    case 'setTempo': setTempo(c.value); status(`Tempo ${Math.round(S.tempo * 100)}%.`); break;
+    case 'mode': setMode(c.value); break;
+    case 'instrument': $('instSel').value = c.value; A.setInstrument(c.value); status($('instSel').selectedOptions[0].textContent + '.'); break;
+    case 'sustain': setSustain(c.value); status(c.value ? 'Sustain on.' : 'Sustain off.'); break;
+    case 'reverb': $('reverb').value = Math.max(0, Math.min(0.6, Number($('reverb').value) + c.value)); applyReverb(); break;
+    case 'volume': $('vol').value = Math.max(-30, Math.min(6, Number($('vol').value) + c.value)); Tone.Destination.volume.value = Number($('vol').value); break;
+    case 'guide': S.guide = c.value; $('guideChk').checked = c.value; savePrefs(); break;
+    case 'transpose': setTranspose(S.transpose + c.value); break;
+    default: status('Didn’t catch that. Try a song name, or “slower”, “pause”, “magic touch”.');
+  }
+}
+const applyReverb = () => { if (A.reverb) A.reverb.wet.value = Number($('reverb').value); };
+
+// ---------- magic touch ----------
+let lastTap = 0, fingers = 0;
+function magicTap() {
+  const now = performance.now();
+  if (now - lastTap < 40) return;   // several fingers at once = one tap
+  lastTap = now;
+  if (!S.steps.length) { status('Pick a song first, then tap any key.'); return; }
+  if (S.magicIdx >= S.steps.length) { status('That’s the end of the song. Say “start again”.'); return; }
+  releaseMagic();
+  const st = S.steps[S.magicIdx++];
+  for (const p of st.pitches) A.liveOn(p + S.transpose, p === st.melody ? 0.9 : 0.55);
+  S.magicKeys = new Set(st.pitches.map(p => p + S.transpose));
+  P.pos = st.time;
+}
+function releaseMagic() {
+  for (const p of S.magicKeys) { if (S.sustain) S.sustained.add(p); else A.liveOff(p); }
+  S.magicKeys = new Set();
+}
+
+// ---------- keyboard ----------
+const KB = { low: 48, whites: 14, rects: [], blacks: [] };
+const isBlack = n => [1, 3, 6, 8, 10].includes(((n % 12) + 12) % 12);
+function keyLabel(n) {
+  if (S.labels === 'none') return '';
+  if (S.labels === 'western') { const pc = ((n % 12) + 12) % 12; return pc === 0 ? 'C' + (Math.floor(n / 12) - 1) : NAMES[pc]; }
+  return SARGAM[(((n - ((S.song ? S.song.tonic : 0) + S.transpose)) % 12) + 12) % 12];
+}
+function layoutKeys() {
+  const cv = $('keys'), w = cv.clientWidth, h = cv.clientHeight;
+  const whites = Math.max(8, Math.min(36, Math.round(w / (document.body.classList.contains('pocket') ? 40 : 46))));
+  const span = Math.round(whites * 12 / 7);
+  let center = 64;
+  if (S.song) {
+    const mel = S.song.events.filter(e => e.hand === 'R').map(e => e.pitch);
+    if (mel.length) center = Math.round((Math.min(...mel) + Math.max(...mel)) / 2) + S.transpose;
+  }
+  let low = center - Math.floor(span / 2) + S.octave * 12;
+  while (![0, 5].includes(((low % 12) + 12) % 12)) low--;
+  low = Math.max(21, Math.min(108 - span, low));
+  KB.low = low; KB.whites = whites;
+  const ww = w / whites;
+  KB.rects = []; KB.blacks = [];
+  for (let n = low, i = 0; i < whites; n++) if (!isBlack(n)) { KB.rects.push({ n, x: i * ww, w: ww }); i++; }
+  for (const r of KB.rects) if (isBlack(r.n + 1) && r !== KB.rects[KB.rects.length - 1]) KB.blacks.push({ n: r.n + 1, x: r.x + ww - ww * 0.3, w: ww * 0.6, h: h * 0.62 });
+  const dpr = window.devicePixelRatio || 1;
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+}
+function noteAt(x, y) {
+  for (const b of KB.blacks) if (x >= b.x && x <= b.x + b.w && y <= b.h) return b.n;
+  const r = KB.rects.find(r => x >= r.x && x < r.x + r.w);
+  return r ? r.n : null;
+}
+function activeSet() {
+  const s = new Set(S.pressed.values());
+  for (const p of S.magicKeys) s.add(p);
+  for (const p of S.sustained) s.add(p);
+  if (S.playing && S.song) {
+    const now = P.now();
+    for (const e of S.song.events) { if (e.time > now) break; if (e.time + e.dur > now) s.add(e.pitch + S.transpose); }
+  }
+  return s;
+}
+function drawKeys() {
+  const cv = $('keys'), ctx = cv.getContext('2d'), dpr = window.devicePixelRatio || 1;
+  const h = cv.clientHeight;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#0c0907'; ctx.fillRect(0, 0, cv.clientWidth, h);
+  const act = activeSet();
+  const guide = new Set();
+  if (S.guide && S.mode === 'magic' && S.steps[S.magicIdx]) guide.add(S.steps[S.magicIdx].melody + S.transpose);
+  const fs = Math.max(11, Math.min(17, (KB.rects[0]?.w || 40) * 0.36));
+  ctx.textAlign = 'center';
+  for (const r of KB.rects) {
+    ctx.fillStyle = act.has(r.n) ? '#ff8a00' : guide.has(r.n) ? '#8fd9cf' : '#fffaf0';
+    roundRect(ctx, r.x + 1, 0, r.w - 2, h - 2, 7); ctx.fill();
+    if (guide.has(r.n) && !act.has(r.n)) { ctx.fillStyle = '#14a99a'; ctx.beginPath(); ctx.arc(r.x + r.w / 2, h - 18, 6, 0, 7); ctx.fill(); }
+    const lab = keyLabel(r.n);
+    if (lab) { ctx.fillStyle = '#6f5e4c'; ctx.font = `600 ${fs}px Mukta, system-ui`; ctx.fillText(lab, r.x + r.w / 2, h - 32); }
+  }
+  for (const b of KB.blacks) {
+    ctx.fillStyle = act.has(b.n) ? '#ff8a00' : guide.has(b.n) ? '#14a99a' : '#1b1714';
+    roundRect(ctx, b.x, 0, b.w, b.h, 5); ctx.fill();
+    if (guide.has(b.n) && !act.has(b.n)) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(b.x + b.w / 2, b.h - 12, 4, 0, 7); ctx.fill(); }
+    const lab = S.labels === 'sargam' ? keyLabel(b.n) : '';
+    if (lab) { ctx.fillStyle = '#b5a48f'; ctx.font = `600 ${fs * 0.75}px Mukta, system-ui`; ctx.fillText(lab, b.x + b.w / 2, b.h - 22); }
+  }
+  ctx.fillStyle = '#ff8a00'; ctx.fillRect(0, 0, cv.clientWidth, 2);
+}
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.closePath();
+}
+function keyDown(n) {
+  if (S.mode === 'magic') { fingers++; magicTap(); return; }
+  if (S.sustained.has(n)) { A.liveOff(n); S.sustained.delete(n); }
+  A.liveOn(n);
+}
+function keyUp(n) {
+  if (S.mode === 'magic') { fingers = Math.max(0, fingers - 1); if (!fingers) releaseMagic(); return; }
+  if (S.sustain) S.sustained.add(n); else A.liveOff(n);
+}
+{
+  const cv = $('keys');
+  const pt = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    A.start();
+    const n = noteAt(...pt(e));
+    if (n == null) return;
+    S.pressed.set(e.pointerId, n);
+    keyDown(n);
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!S.pressed.has(e.pointerId)) return;
+    const n = noteAt(...pt(e)), old = S.pressed.get(e.pointerId);
+    if (n !== old && n != null) { keyUp(old); S.pressed.set(e.pointerId, n); keyDown(n); }
+  });
+  const end = e => { if (!S.pressed.has(e.pointerId)) return; const n = S.pressed.get(e.pointerId); S.pressed.delete(e.pointerId); keyUp(n); };
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => cv.addEventListener(t, end));
+}
+
+// ---------- layout: pocket / tabletop / studio ----------
+function chooseLayout() {
+  let mode = S.layout, gap = 0;
+  const segs = window.viewport && window.viewport.segments;
+  const stacked = segs && segs.length === 2 && segs[0].bottom <= segs[1].top + 1;
+  if (stacked) gap = Math.max(0, segs[1].top - segs[0].bottom);
+  if (mode === 'auto') {
+    const folded = navigator.devicePosture && navigator.devicePosture.type === 'folded';
+    if (stacked || (folded && innerWidth > innerHeight)) mode = 'tabletop';
+    else mode = Math.min(innerWidth, innerHeight) >= 500 ? 'studio' : 'pocket';
+  }
+  document.body.className = mode;
+  document.documentElement.style.setProperty('--kbh', stacked ? segs[1].height + 'px' : '50vh');
+  document.documentElement.style.setProperty('--hinge', gap + 'px');
+  requestAnimationFrame(layoutKeys);
+}
+addEventListener('resize', chooseLayout);
+if (navigator.devicePosture) navigator.devicePosture.addEventListener('change', chooseLayout);
+
+// ---------- render ----------
+function renderTransport() { $('playBtn').textContent = S.playing ? '❚❚' : '▶'; $('playBtn').setAttribute('aria-label', S.playing ? 'Pause' : 'Play'); }
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+function renderRecent() {
+  $('recentList').innerHTML = S.library.length ? S.library.slice(0, 14).map((a, i) =>
+    `<button data-i="${i}" style="${S.song && S.song.id === a.id ? 'border-color:var(--sa)' : ''}">${esc(a.title)}<small>${esc(a.artist || '')}</small></button>`).join('')
+    : '<p style="color:var(--soft);font-size:14px">Songs you play are saved here.</p>';
+}
+function renderLibrary() {
+  renderRecent();
+  $('libList').innerHTML = S.library.length ? S.library.map((a, i) => `<div class="item"><button class="play" data-i="${i}">${esc(a.title)}
+    <small>${esc(a.artist || '')} · ${fmt(a.duration)}</small></button><button class="btn" data-del="${i}" aria-label="Delete ${esc(a.title)}">✕</button></div>`).join('')
+    : '<p>Nothing yet.</p>';
+}
+let lastGuide = '';
+function renderGuide() {
+  let labels = [];
+  if (S.song) {
+    const mel = S.song.events.filter(e => e.hand === 'R');
+    let start;
+    if (S.mode === 'magic') start = S.magicIdx;
+    else { const t = P.now(); start = mel.findIndex(e => e.time + e.dur > t); if (start < 0) start = mel.length; }
+    labels = S.song.labels.slice(start, start + 12);
+  }
+  const html = labels.length ? labels.map(l => `<span>${esc(l)}</span>`).join('') : `<em>${S.song ? '—' : 'Next notes appear here'}</em>`;
+  if (html !== lastGuide) { $('guide').innerHTML = html; lastGuide = html; }
+}
+let seeking = false;
+function frame() {
+  if (S.song && !seeking) $('seek').value = Math.min(P.now(), S.song.duration).toFixed(2);
+  renderGuide();
+  drawKeys();
+  requestAnimationFrame(frame);
+}
+
+function mediaSession() {
+  if (!('mediaSession' in navigator) || !S.song) return;
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({ title: S.song.title, artist: S.song.artist || 'DuoKeys', album: 'DuoKeys' });
+    navigator.mediaSession.playbackState = S.playing ? 'playing' : 'paused';
+    navigator.mediaSession.setActionHandler('play', play);
+    navigator.mediaSession.setActionHandler('pause', pause);
+  } catch {}
+}
+
+// ---------- wire up ----------
+document.addEventListener('pointerdown', () => A.start(), { once: true, capture: true });
+// Go works as a plain button (form submits are blocked in some previews), plus the keyboard's Go/Enter key.
+function sendCmd() {
+  A.start();
+  const v = $('cmdIn').value.trim();
+  if (!v) return;
+  $('cmdIn').value = '';
+  $('cmdIn').blur();
+  handle(v);
+}
+$('goBtn').addEventListener('click', sendCmd);
+$('cmdIn').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); sendCmd(); } });
+$('cmd').addEventListener('submit', e => { e.preventDefault(); sendCmd(); });
+document.querySelectorAll('#modes button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+$('playBtn').onclick = () => { A.start(); togglePlay(); };
+$('stopBtn').onclick = stop;
+$('restartBtn').onclick = restart;
+$('tempo').oninput = e => setTempo(Number(e.target.value));
+$('seek').addEventListener('input', () => { seeking = true; });
+$('seek').addEventListener('change', e => { seeking = false; P.seek(Number(e.target.value)); const i = S.steps.findIndex(s => s.time >= P.pos); S.magicIdx = i < 0 ? S.steps.length : i; });
+$('sustainBtn').onclick = () => setSustain(!S.sustain);
+$('instSel').onchange = e => A.setInstrument(e.target.value);
+$('reverb').oninput = applyReverb;
+$('keyDown').onclick = () => setTranspose(S.transpose - 1);
+$('keyUp').onclick = () => setTranspose(S.transpose + 1);
+$('octDown').onclick = () => { S.octave = Math.max(-3, S.octave - 1); layoutKeys(); };
+$('octUp').onclick = () => { S.octave = Math.min(3, S.octave + 1); layoutKeys(); };
+$('layoutSel').value = S.layout;
+$('layoutSel').onchange = e => { S.layout = e.target.value; savePrefs(); chooseLayout(); };
+$('libBtn').onclick = () => { renderLibrary(); $('libDlg').showModal(); };
+$('setBtn').onclick = () => $('setDlg').showModal();
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+const openFromList = e => {
+  const i = e.target.closest('[data-i]'), d = e.target.closest('[data-del]');
+  if (d) { S.library.splice(Number(d.dataset.del), 1); store.set(LIB_KEY, S.library); renderLibrary(); return; }
+  if (i) { A.start(); openSong(S.library[Number(i.dataset.i)], true); $('libDlg').close(); }
+};
+$('libList').onclick = openFromList;
+$('recentList').onclick = openFromList;
+$('labelSel').value = S.labels;
+$('labelSel').onchange = e => { S.labels = e.target.value; savePrefs(); };
+$('guideChk').checked = S.guide;
+$('guideChk').onchange = e => { S.guide = e.target.checked; savePrefs(); };
+$('wakeChk').checked = S.wake;
+$('wakeChk').onchange = e => { S.wake = e.target.checked; savePrefs(); if (!S.wake) keepAwake(false); };
+$('vol').oninput = e => { Tone.Destination.volume.value = Number(e.target.value); };
+$('clearLib').onclick = () => { S.library = []; store.set(LIB_KEY, []); renderLibrary(); };
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.playing) keepAwake(true); });
+new ResizeObserver(layoutKeys).observe($('keys'));
+
+renderLibrary();
+chooseLayout();
+requestAnimationFrame(frame);
+if (typeof Tone === 'undefined') status('Couldn’t load the audio library. Check your connection and reload.');
+}
+</script>
+</body>
+</html>
