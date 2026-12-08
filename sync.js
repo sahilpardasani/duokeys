@@ -84,6 +84,36 @@ const DKSync = (() => {
     return { midi, conf, onset, change, hop: HOP_S, offset: WIN / 2 / SR };
   }
 
+  /** Beat length (seconds) from the clip's onset pattern, with a confidence 0..1. */
+  function estimateBeat(track) {
+    const o = track.onset, n = o.length, hop = track.hop;
+    if (n < 400) return null;
+    let mean = 0;
+    for (let i = 0; i < n; i++) mean += o[i];
+    mean /= n;
+    const x = new Float32Array(n);
+    for (let i = 0; i < n; i++) x[i] = o[i] - mean;
+    let zero = 0;
+    for (let i = 0; i < n; i++) zero += x[i] * x[i];
+    if (zero <= 0) return null;
+    const lo = Math.floor(0.33 / hop), hi = Math.ceil(1.0 / hop);
+    const ac = new Float32Array(hi + 2);
+    for (let L = lo - 1; L <= hi + 1; L++) {
+      let s = 0;
+      for (let i = 0; i + L < n; i++) s += x[i] * x[i + L];
+      ac[L] = s / zero;
+    }
+    let best = lo, bestScore = -Infinity;
+    for (let L = lo; L <= hi; L++) {
+      const prior = Math.exp(-0.5 * Math.pow(Math.log2(L * hop / 0.5) / 0.6, 2));   // favour ~120 BPM, avoids half/double mistakes
+      const score = ac[L] * (0.6 + 0.4 * prior);
+      if (score > bestScore) { bestScore = score; best = L; }
+    }
+    const a = ac[best - 1], b = ac[best], c = ac[best + 1], den = a - 2 * b + c;
+    const L = den !== 0 ? best + 0.5 * (a - c) / den : best;
+    return { beat: L * hop, conf: Math.max(0, Math.min(1, b)) };
+  }
+
   const pcOf = m => ((Math.round(m) % 12) + 12) % 12;
   const circ = (a, b) => { const x = (((a - b) % 12) + 12) % 12; return Math.min(x, 12 - x); };
 
@@ -313,6 +343,47 @@ const DKSync = (() => {
       changed++; fixedOcc.add(oc);
     });
 
+    // Lines never heard: put them on the song's real beat grid (half-beats), anchored at each line's start.
+    const bt = estimateBeat(track);
+    const beat = bt && bt.conf > 0.12 ? bt.beat : (arr.synced && arr.synced.beat) || null;
+    const quantOcc = new Set();
+    // How many real beats one | group takes, learned from the lines we did hear.
+    let perGroup = null;
+    if (beat && mel[0].gi != null) {
+      const ks = [];
+      for (const oc of fixedOcc) {
+        const idx = byOcc.get(oc);
+        if (idx.length < 3) continue;
+        const last = idx[idx.length - 1], same = idx.filter(i => mel[i].gi === mel[last].gi);
+        const pos = mel[last].gi + same.indexOf(last) / same.length;
+        if (pos > 0.5) ks.push((newT[last] - newT[idx[0]]) / (pos * beat));
+      }
+      ks.sort((a, b) => a - b);
+      if (ks.length) perGroup = Math.max(0.5, Math.min(2, ks[ks.length >> 1]));
+    }
+    if (beat) {
+      const grid = beat / 2;
+      for (const oc of ocs) {
+        const idx = byOcc.get(oc);
+        if (fixedOcc.has(oc) || idx.some(i => mel[i].fx || mel[i].q)) continue;
+        const t0 = newT[idx[0]];
+        if (perGroup) {
+          // Lay the line out group by group at the song's real pace.
+          idx.forEach(i => {
+            const same = idx.filter(j => mel[j].gi === mel[i].gi);
+            newT[i] = t0 + (mel[i].gi + same.indexOf(i) / same.length) * perGroup * beat;
+          });
+        }
+        let prev = t0;
+        for (let j = 1; j < idx.length; j++) {
+          let q = t0 + Math.round((newT[idx[j]] - t0) / grid) * grid;
+          if (q <= prev + 0.001) q = prev + grid / 2;      // two quick notes share a half-beat
+          newT[idx[j]] = q; prev = q;
+        }
+        quantOcc.add(oc);
+      }
+    }
+
     // Write back: melody times and lengths, chords warped to follow.
     const oldT = mel.map(e => e.time);
     const warp = t => {
@@ -331,6 +402,7 @@ const DKSync = (() => {
       e.dur = Math.max(0.08, Math.min(next - e.time - 0.01, Math.max(e.dur * 2.5, 0.6)));
       if (fixedOcc.has(e.oc)) e.fx = 1;
       if (scaledOcc.has(e.oc)) e.sc = 1;
+      if (quantOcc.has(e.oc)) e.q = 1;
     });
     for (const e of events) if (e.hand === 'L') {
       const s0 = warp(e.time), s1 = warp(e.time + e.dur);
@@ -344,8 +416,8 @@ const DKSync = (() => {
     onProgress(1);
     const linesLearned = patterns.size;
     return {
-      arrangement: { ...arr, events, duration, synced: { at: Date.now(), lines: linesLearned, repeats: changed, scaled, speed } },
-      report: { linesLearned, repeats: changed, scaled, speed, shift: co.shift, transpose: co.transpose, agreement: co.agreement }
+      arrangement: { ...arr, events, duration, synced: { at: Date.now(), ver: 3, lines: linesLearned, repeats: changed, scaled, speed, beat } },
+      report: { linesLearned, repeats: changed, scaled, speed, beat, onGrid: quantOcc.size, shift: co.shift, transpose: co.transpose, agreement: co.agreement }
     };
   }
 
@@ -401,11 +473,11 @@ if (typeof window !== 'undefined') {
 
   /** -> { arrangement, note }. Never throws: a failed sync keeps the estimated timing. */
   window.DKAutoSync = async function (arr, onStatus = () => {}) {
-    if (!arr || arr.synced || !arr.events || !arr.events.some(e => e.oc != null)) return { arrangement: arr, note: '' };
+    if (!arr || (arr.synced && arr.synced.ver === 3) || !arr.events || !arr.events.some(e => e.oc != null)) return { arrangement: arr, note: '' };
     const work = (async () => {
       onStatus('Matching the timing to the real song…');
       const urls = await clipUrls(arr);
-      let cur = arr, lines = 0, speed = null;
+      let cur = { ...arr, synced: null }, lines = 0, speed = null;
       for (const url of urls) {
         try {
           const clip = await loadClip(url);
@@ -413,7 +485,7 @@ if (typeof window !== 'undefined') {
           cur = r.arrangement; lines += r.report.linesLearned; speed = speed || r.report.speed;
         } catch (e) {}
       }
-      if (!lines) return { arrangement: { ...arr, synced: { at: Date.now(), lines: 0 } }, note: 'I couldn’t match the timing to the real song, so the rhythm is an estimate.' };
+      if (!lines) return { arrangement: { ...arr, synced: { at: Date.now(), ver: 3, lines: 0 } }, note: 'I couldn’t match the timing to the real song, so the rhythm is an estimate.' };
       return { arrangement: cur, note: 'Timing matched to the real song (' + lines + ' line' + (lines === 1 ? '' : 's') + ' learned from previews).' };
     })();
     const timeout = new Promise(res => setTimeout(() => res({ arrangement: arr, note: 'Timing match took too long, so the rhythm is an estimate.' }), 25000));
