@@ -566,7 +566,7 @@ const DK = (() => {
         const tw = g.reduce((s, n) => s + n.weight, 0);
         for (const n of g) {
           const d = gd * n.weight / Math.max(tw, 1e-3);
-          P.melody.push({ time: t, dur: Math.max(0.08, d * 0.95), pitch: P.resolve(n), vel: line.lyric == null ? 80 : 92, hand: 'R', label: n.label, ln, oc });
+          P.melody.push({ time: t, dur: Math.max(0.08, d * 0.95), pitch: P.resolve(n), vel: line.lyric == null ? 80 : 92, hand: 'R', label: n.label, ln, oc, gi });
           t += d;
         }
       });
@@ -1004,7 +1004,7 @@ async function loadAndPlay(name) {
   const mine = ++loadSeq;
   const cleaned = DK.cleanTitle(name);
   const saved = S.library.map(a => [a, DK.similarity(a.title, cleaned)]).filter(x => x[1] >= 0.85).sort((a, b) => b[1] - a[1])[0];
-  if (saved && saved[0].v === 2 && saved[0].synced) { openSong(saved[0], true); status(`Playing ${saved[0].title}.`); return; }
+  if (saved && saved[0].v === 2 && saved[0].synced && saved[0].synced.ver === 3) { openSong(saved[0], true); status(`Playing ${saved[0].title}.`); return; }
   try {
     let { arrangement, msg } = await buildSong(name);
     if (window.DKAutoSync && mine === loadSeq) { const r = await window.DKAutoSync(arrangement, m => status(m, true)); arrangement = r.arrangement; if (r.note) msg += ' ' + r.note; }
